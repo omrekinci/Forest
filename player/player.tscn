@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://c60xblsoihuo5" path="res://player/john.png" id="7_kb6p2"]
 [ext_resource type="Texture2D" uid="uid://uvbrleshtjkh" path="res://player/simon.png" id="8_wodsf"]
 [ext_resource type="Texture2D" uid="uid://c4kmfdl7fm84t" path="res://player/bob.png" id="10_8t03j"]
+[ext_resource type="Texture2D" uid="uid://brvp64vb1dfik" path="res://dust.png" id="12_65viv"]
 [ext_resource type="AudioStream" uid="uid://c7vy42tk6pyei" path="res://sounds/road.wav" id="16_32hag"]
 [ext_resource type="Script" uid="uid://dlbd6yxkwhaog" path="res://player/asphalt_walking.gd" id="17_tqiix"]
 [ext_resource type="Script" uid="uid://diemv3lgo7jra" path="res://player/grass_walking.gd" id="18_c35mf"]
@@ -197,6 +198,31 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_qhcbd"]
+dof_blur_far_enabled = true
+dof_blur_near_enabled = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pielt"]
+lifetime_randomness = 0.5
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = -179.99998
+angle_max = 180.00002
+gravity = Vector3(-0.05, -0.05, 0)
+turbulence_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e2grr"]
+transparency = 1
+albedo_texture = ExtResource("12_65viv")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_2a8ig"]
+material = SubResource("StandardMaterial3D_e2grr")
+size = Vector2(0.2, 0.2)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_2a8ig"]
 size = Vector3(2.3702393, 1.788208, 6.2022705)
 
@@ -328,8 +354,16 @@ animation = &"4"
 
 [node name="Camera" type="Camera3D" parent="Neck" unique_id=1710217290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6705221, 0)
+attributes = SubResource("CameraAttributesPractical_qhcbd")
 far = 20.0
 script = ExtResource("4_rgyib")
+
+[node name="Dust" type="GPUParticles3D" parent="Neck/Camera" unique_id=1507003116]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, -0.6705221, -2.4585109)
+amount = 200
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_pielt")
+draw_pass_1 = SubResource("QuadMesh_2a8ig")
 
 [node name="Gun" type="Sprite3D" parent="Neck/Camera" unique_id=440286558]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0.31418976, -0.12424755, -1.1046304)
@@ -358,6 +392,8 @@ shape = SubResource("BoxShape3D_2a8ig")
 [node name="Flashlight" type="SpotLight3D" parent="Neck/Camera" unique_id=1389959601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.03184843, -0.16850567)
 light_energy = 5.0
+shadow_bias = 0.01
+shadow_normal_bias = 0.1
 spot_range = 15.0
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1940221244]

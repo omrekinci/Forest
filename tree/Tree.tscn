@@ -12,6 +12,7 @@ transform = Transform3D(-4, 1.748455e-07, 6.039832e-07, 1.7484555e-07, 4, 3.4969
 billboard = 2
 shaded = true
 double_sided = false
+alpha_cut = 1
 texture = ExtResource("1_ditgj")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Sprite3D" unique_id=1371494984]
