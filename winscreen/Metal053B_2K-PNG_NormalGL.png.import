@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3qxv4ydrxmha"
-path.s3tc="res://.godot/imported/Grass002_2K-PNG_Color.png-fd4354c760d0d119473b6e1228da5b94.s3tc.ctex"
+uid="uid://rk6ayvq55wwh"
+path.s3tc="res://.godot/imported/Metal053B_2K-PNG_NormalGL.png-a08dadd93fc067f2aaf91d37586b4a9f.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Grass002_2K-PNG_Color.png"
-dest_files=["res://.godot/imported/Grass002_2K-PNG_Color.png-fd4354c760d0d119473b6e1228da5b94.s3tc.ctex"]
+source_file="res://winscreen/Metal053B_2K-PNG_NormalGL.png"
+dest_files=["res://.godot/imported/Metal053B_2K-PNG_NormalGL.png-a08dadd93fc067f2aaf91d37586b4a9f.s3tc.ctex"]
 
 [params]
 
@@ -22,7 +22,7 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

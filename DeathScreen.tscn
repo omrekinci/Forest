@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cj3urhkgglql3"]
 
 [ext_resource type="Script" uid="uid://c5o1jbdpujv4" path="res://death_screen.gd" id="1_80igo"]
-[ext_resource type="Texture2D" uid="uid://cfbwkdwpu6uc5" path="res://black.png" id="2_gircr"]
+[ext_resource type="Texture2D" uid="uid://cfbwkdwpu6uc5" path="res://textures/black.png" id="2_gircr"]
 
 [node name="DeathScreen" type="CanvasLayer" unique_id=1614646485]
 script = ExtResource("1_80igo")

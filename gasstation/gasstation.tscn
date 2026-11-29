@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://dm87gpue63exu"]
+
+[ext_resource type="Texture2D" uid="uid://danwi5ornyfsk" path="res://gasstation/Bricks059_2K-PNG_Color.png" id="1_408oe"]
+[ext_resource type="Texture2D" uid="uid://dadxj5pdsqoe6" path="res://gasstation/Bricks059_2K-PNG_NormalGL.png" id="2_1sjw2"]
+[ext_resource type="Texture2D" uid="uid://dmv1r0qopj6jd" path="res://gasstation/Bricks059_2K-PNG_Roughness.png" id="3_bphjg"]
+[ext_resource type="Texture2D" uid="uid://bmjo20u7o86i7" path="res://gasstation/Tiles133D_2K-PNG_Color.png" id="3_hoiis"]
+[ext_resource type="Texture2D" uid="uid://bwpbyrs3ox4k4" path="res://gasstation/Tiles133D_2K-PNG_NormalGL.png" id="4_f06a4"]
+[ext_resource type="Texture2D" uid="uid://b6k0mxudg1xnf" path="res://gasstation/Metal053B_2K-PNG_Color.png" id="5_12gkd"]
+[ext_resource type="Texture2D" uid="uid://csqo2nd21p2w3" path="res://gasstation/Tiles133D_2K-PNG_Roughness.png" id="6_14tm0"]
+[ext_resource type="Texture2D" uid="uid://rk6ayvq55wwh" path="res://winscreen/Metal053B_2K-PNG_NormalGL.png" id="6_el76s"]
+[ext_resource type="FontFile" uid="uid://clfnja8gi0an5" path="res://winscreen/Minecraft.ttf" id="7_bphjg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e2grr"]
+albedo_texture = ExtResource("1_408oe")
+roughness_texture = ExtResource("3_bphjg")
+detail_enabled = true
+detail_albedo = ExtResource("1_408oe")
+detail_normal = ExtResource("2_1sjw2")
+uv1_scale = Vector3(1.8, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7taos"]
+material = SubResource("StandardMaterial3D_e2grr")
+size = Vector2(6, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3sfld"]
+roughness_texture = ExtResource("6_14tm0")
+detail_enabled = true
+detail_albedo = ExtResource("3_hoiis")
+detail_normal = ExtResource("4_f06a4")
+uv1_scale = Vector3(1, 2, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2a8ig"]
+material = SubResource("StandardMaterial3D_3sfld")
+size = Vector2(6, 9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xtbfl"]
+shading_mode = 0
+detail_enabled = true
+detail_albedo = ExtResource("3_hoiis")
+detail_normal = ExtResource("4_f06a4")
+uv1_scale = Vector3(1, 0.2, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_e2grr"]
+material = SubResource("StandardMaterial3D_xtbfl")
+size = Vector2(6, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xvsd3"]
+shading_mode = 0
+detail_enabled = true
+detail_albedo = ExtResource("3_hoiis")
+detail_normal = ExtResource("4_f06a4")
+uv1_scale = Vector3(0.2, 2, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pielt"]
+material = SubResource("StandardMaterial3D_xvsd3")
+size = Vector2(0.8, 9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hoiis"]
+albedo_color = Color(0.4462117, 0.5358691, 0.95476454, 1)
+metallic = 1.0
+roughness = 0.47
+clearcoat_enabled = true
+clearcoat_roughness = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xtbfl"]
+material = SubResource("StandardMaterial3D_hoiis")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f8tbw"]
+detail_enabled = true
+detail_albedo = ExtResource("5_12gkd")
+detail_normal = ExtResource("6_el76s")
+uv1_scale = Vector3(1, 15, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2a8ig"]
+material = SubResource("StandardMaterial3D_f8tbw")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 5.2850547
+
+[node name="Gasstation" type="Node3D" unique_id=1010818818]
+
+[node name="wall" type="MeshInstance3D" parent="." unique_id=2007361426]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 0, 2, 0)
+mesh = SubResource("PlaneMesh_7taos")
+
+[node name="wall2" type="MeshInstance3D" parent="wall" unique_id=1160833917]
+transform = Transform3D(-4.371139e-08, -1, 4.371139e-08, 1, -4.3711385e-08, 4.3711392e-08, -4.371139e-08, 4.3711392e-08, 1, -2.9999998, -3.0000002, 1.1920929e-07)
+mesh = SubResource("PlaneMesh_7taos")
+
+[node name="wall3" type="MeshInstance3D" parent="wall" unique_id=1665461684]
+transform = Transform3D(-1, 8.742278e-08, -3.821371e-15, -8.742278e-08, -1, 8.742278e-08, 3.821371e-15, 8.742278e-08, 1, 2.6226832e-07, -6, 2.3841858e-07)
+mesh = SubResource("PlaneMesh_7taos")
+
+[node name="wall4" type="MeshInstance3D" parent="wall" unique_id=1386364107]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, -1, -4.371139e-08, 4.371139e-08, 4.371139e-08, 4.371139e-08, 1, 3.0000002, -2.9999998, 1.1920929e-07)
+mesh = SubResource("PlaneMesh_7taos")
+
+[node name="roof" type="MeshInstance3D" parent="." unique_id=1164501191]
+transform = Transform3D(-1.1167308, 7.642741e-15, -8.742278e-08, 0, -0.9999999, -8.742278e-08, -9.7627705e-08, -8.742277e-08, 1, -3, 4, -1.1525874)
+mesh = SubResource("PlaneMesh_2a8ig")
+
+[node name="roof2" type="MeshInstance3D" parent="roof" unique_id=351556902]
+transform = Transform3D(1, 0, 7.1054274e-15, 8.4703295e-22, -1, 8.742279e-08, 7.1054274e-15, -8.742278e-08, -1, 0, -0.75, 0)
+mesh = SubResource("PlaneMesh_2a8ig")
+
+[node name="roof3" type="MeshInstance3D" parent="roof" unique_id=885079837]
+transform = Transform3D(-1.0000001, -8.742279e-08, 3.8213714e-15, 7.642743e-15, -4.37114e-08, 1.0000001, -8.7422784e-08, 1, 4.3711395e-08, -4.7683716e-07, -0.35000038, 4.5)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="roof4" type="MeshInstance3D" parent="roof" unique_id=261554493]
+transform = Transform3D(1.0000001, 7.1054274e-15, 0, 0, 1.3113419e-07, 1.0000001, 7.1054274e-15, -1, 1.3113417e-07, 2.3841858e-07, -0.34999943, -4.5)
+mesh = SubResource("PlaneMesh_e2grr")
+
+[node name="roof5" type="MeshInstance3D" parent="roof" unique_id=719031618]
+transform = Transform3D(4.3711392e-08, -1.0000001, -8.742279e-08, 1.0000001, 4.37114e-08, -8.742279e-08, 8.742279e-08, -8.742278e-08, 1, -3.0000005, -0.3499999, -2.3841858e-07)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="roof6" type="MeshInstance3D" parent="roof" unique_id=592782392]
+transform = Transform3D(-4.3711392e-08, 1, 7.1054274e-15, 1.0000001, 4.371139e-08, 8.7422784e-08, 8.7422784e-08, 1.4210855e-14, -0.99999994, 3.0000002, -0.3499999, 2.3841858e-07)
+mesh = SubResource("PlaneMesh_pielt")
+
+[node name="window" type="MeshInstance3D" parent="." unique_id=1990468812]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -6.034885, 2.4208994, -1.6175022)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="window2" type="MeshInstance3D" parent="window" unique_id=932838573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.9729204)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="window3" type="MeshInstance3D" parent="window" unique_id=65055984]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, -2.3841858e-07, -6.0504737, 0)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="window4" type="MeshInstance3D" parent="window" unique_id=2105904316]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, -2.3841858e-07, -6.0504737, 2.9729204)
+mesh = SubResource("PlaneMesh_xtbfl")
+
+[node name="gasstationlabel" type="Label3D" parent="." unique_id=1702928412]
+transform = Transform3D(-1.8547503, 0, -8.7422784e-08, 0, 1.5394328, 0, 1.6214742e-07, 0, -1.0000001, -3, 4.35, -5.7)
+text = "Gas Station"
+font = ExtResource("7_bphjg")
+font_size = 48
+
+[node name="Pole" type="MeshInstance3D" parent="." unique_id=1456406257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 1.5, -5.2)
+mesh = SubResource("CylinderMesh_2a8ig")
+
+[node name="Pole2" type="MeshInstance3D" parent="." unique_id=147787202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 1.5, -5.2)
+mesh = SubResource("CylinderMesh_2a8ig")
