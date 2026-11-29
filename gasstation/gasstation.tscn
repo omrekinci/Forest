@@ -9,6 +9,12 @@
 [ext_resource type="Texture2D" uid="uid://csqo2nd21p2w3" path="res://gasstation/Tiles133D_2K-PNG_Roughness.png" id="6_14tm0"]
 [ext_resource type="Texture2D" uid="uid://rk6ayvq55wwh" path="res://winscreen/Metal053B_2K-PNG_NormalGL.png" id="6_el76s"]
 [ext_resource type="FontFile" uid="uid://clfnja8gi0an5" path="res://winscreen/Minecraft.ttf" id="7_bphjg"]
+[ext_resource type="Script" uid="uid://bh43igdnk18hf" path="res://gasstation/enter_area.gd" id="10_f8tbw"]
+[ext_resource type="PackedScene" uid="uid://c5ygbbe4ooxda" path="res://winscreen/winscreen.tscn" id="11_r1ox7"]
+[ext_resource type="AudioStream" uid="uid://b7cdrn5uxhnam" path="res://winscreen/crowd_small_chil_ec049202_9klCwI6.wav" id="12_r1ox7"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_p4qax"]
+size = Vector2(2, 4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e2grr"]
 albedo_texture = ExtResource("1_408oe")
@@ -77,7 +83,14 @@ top_radius = 0.1
 bottom_radius = 0.1
 height = 5.2850547
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_2a8ig"]
+radius = 0.98154217
+
 [node name="Gasstation" type="Node3D" unique_id=1010818818]
+
+[node name="Door Placeholder" type="MeshInstance3D" parent="." unique_id=257933380]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -3, 1.226, -3.0028496)
+mesh = SubResource("PlaneMesh_p4qax")
 
 [node name="wall" type="MeshInstance3D" parent="." unique_id=2007361426]
 transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 0, 2, 0)
@@ -148,3 +161,17 @@ mesh = SubResource("CylinderMesh_2a8ig")
 [node name="Pole2" type="MeshInstance3D" parent="." unique_id=147787202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7, 1.5, -5.2)
 mesh = SubResource("CylinderMesh_2a8ig")
+
+[node name="EnterArea" type="Area3D" parent="." unique_id=1969555119]
+script = ExtResource("10_f8tbw")
+
+[node name="EnterCollisionShape" type="CollisionShape3D" parent="EnterArea" unique_id=2080669555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.976745, 1.9213035, -2.7360551)
+shape = SubResource("SphereShape3D_2a8ig")
+
+[node name="Winscreen" parent="EnterArea" unique_id=271916686 instance=ExtResource("11_r1ox7")]
+
+[node name="yay" type="AudioStreamPlayer" parent="EnterArea" unique_id=385042283]
+stream = ExtResource("12_r1ox7")
+
+[connection signal="area_entered" from="EnterArea" to="EnterArea" method="_on_area_entered"]

@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://b0dqxqjdhfity"]
 
 [ext_resource type="Texture2D" uid="uid://luks4qg66uqh" path="res://money/steps.png" id="1_o5rko"]
-[ext_resource type="Script" uid="uid://craipcgd4qrkh" path="res://money/steparea2.gd" id="4_u6w3g"]
-[ext_resource type="Script" uid="uid://bxhnjrb6wh1yc" path="res://money/steparea4.gd" id="5_n2wms"]
 [ext_resource type="Script" uid="uid://e0f0hb5jk38s" path="res://money/steparea5.gd" id="6_u6w3g"]
 [ext_resource type="Script" uid="uid://wtroyq0pc0gl" path="res://money/steparea6.gd" id="7_a52o6"]
 [ext_resource type="Script" uid="uid://db0wgyoapmxj7" path="res://money/steparea7.gd" id="8_jtulu"]
@@ -15,7 +13,6 @@
 [ext_resource type="Script" uid="uid://d1blsjj4t1ghg" path="res://money/steparea14.gd" id="15_0igqy"]
 [ext_resource type="Script" uid="uid://d1dnj8gutp6xl" path="res://money/steparea15.gd" id="16_bgly8"]
 [ext_resource type="Script" uid="uid://8khs3mj3h6gd" path="res://money/tree.gd" id="17_jtulu"]
-[ext_resource type="Script" uid="uid://bfbm65aylhpmk" path="res://money/tree_2.gd" id="18_uvo0p"]
 [ext_resource type="Script" uid="uid://bjqco5fkiyiho" path="res://money/tree_3.gd" id="19_sgnoo"]
 [ext_resource type="PackedScene" uid="uid://d2dtaajh0b2c4" path="res://tree/Tree.tscn" id="20_sgnoo"]
 [ext_resource type="PackedScene" uid="uid://bgewhfkpetrtg" path="res://money/money.tscn" id="21_bbfi3"]
@@ -25,28 +22,6 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_7taos"]
 
 [node name="Moneyscene" type="Node3D" unique_id=308435765]
-
-[node name="steps3" type="Sprite3D" parent="." unique_id=807856026]
-transform = Transform3D(0.999437, 0.03078118, -0.013352886, 0.0131809255, 0.0057826964, 0.9998964, 0.030855209, -0.9995094, 0.0053737164, 0.9920709, 0, -4.0279856)
-shaded = true
-texture = ExtResource("1_o5rko")
-
-[node name="steparea" type="Area3D" parent="steps3" unique_id=1980464170]
-script = ExtResource("4_u6w3g")
-
-[node name="stepcollision" type="CollisionShape3D" parent="steps3/steparea" unique_id=1420947921]
-shape = SubResource("BoxShape3D_2a8ig")
-
-[node name="steps4" type="Sprite3D" parent="." unique_id=1590038106]
-transform = Transform3D(0.93025863, -0.36601165, -0.025583263, 0.034704834, 0.018362623, 0.9992289, -0.36525965, -0.9304291, 0.02978436, 0.46076965, 0, -6.5010085)
-shaded = true
-texture = ExtResource("1_o5rko")
-
-[node name="steparea" type="Area3D" parent="steps4" unique_id=1849597396]
-script = ExtResource("5_n2wms")
-
-[node name="stepcollision" type="CollisionShape3D" parent="steps4/steparea" unique_id=958495489]
-shape = SubResource("BoxShape3D_2a8ig")
 
 [node name="steps5" type="Sprite3D" parent="." unique_id=1325095554]
 transform = Transform3D(0.8795579, -0.47528708, -0.02190974, 0.03479747, 0.018333355, 0.9992262, -0.47451764, -0.87963974, 0.03266404, -0.46500254, 0, -8.736973)
@@ -173,22 +148,6 @@ shape = SubResource("BoxShape3D_2a8ig")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.816473, 0.362257)
 script = ExtResource("17_jtulu")
 
-[node name="tree2" type="Area3D" parent="." unique_id=1959646499]
-transform = Transform3D(1.919646, 0, 0, 0, 1, 0, 0, 0, 1, 3.75487, 0.816473, -7.5871744)
-script = ExtResource("18_uvo0p")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="tree2" unique_id=925012148]
-transform = Transform3D(2.8866332, 0, 0, 0, 1, 0, 0, 0, 2.1775222, 0, 0, -0.6887231)
-shape = SubResource("BoxShape3D_7taos")
-
-[node name="tree3" type="Area3D" parent="." unique_id=1683788956]
-transform = Transform3D(1.919646, 0, 0, 0, 1, 0, 0, 0, 1, -2.1663692, 0.816473, -1.3584605)
-script = ExtResource("19_sgnoo")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="tree3" unique_id=609350523]
-transform = Transform3D(3.336862, 0, 0, 0, 1, 0, 0, 0, 2.5996323, -0.5121727, 0, -6.7526064)
-shape = SubResource("BoxShape3D_7taos")
-
 [node name="tree4" type="Area3D" parent="." unique_id=1824115215]
 transform = Transform3D(1.919646, 0, 0, 0, 1, 0, 0, 0, 1, -0.85371614, 0.816473, -12.813596)
 script = ExtResource("19_sgnoo")
@@ -267,9 +226,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.10618, 0, -27.840374)
 [node name="Tree19" parent="." unique_id=912971148 instance=ExtResource("20_sgnoo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.10618, 0, -17.959377)
 
-[node name="Money" parent="." unique_id=544108 instance=ExtResource("21_bbfi3")]
-transform = Transform3D(0.885719, 0, -0.46422178, 0, 1, 0, 0.46422178, 0, 0.885719, 0.6295786, 0, -5.940857)
-
 [node name="Money2" parent="." unique_id=1227299523 instance=ExtResource("21_bbfi3")]
 transform = Transform3D(0.96346647, 0, 0.26782897, 0, 1, 0, -0.26782897, 0, 0.96346647, -0.2584064, 0, -15.843261)
 
@@ -294,8 +250,6 @@ transform = Transform3D(0.8408586, 0, 0.54125506, 0, 1, 0, -0.54125506, 0, 0.840
 [node name="Money8" parent="." unique_id=608659871 instance=ExtResource("21_bbfi3")]
 transform = Transform3D(0.4475019, 0.00042588112, 0.89428294, -0.0001404567, 0.99999994, -0.00040594142, -0.894283, 5.6051456e-05, 0.4475019, 0.5326631, 0, -43.79254)
 
-[connection signal="area_entered" from="steps3/steparea" to="steps3/steparea" method="_on_area_entered"]
-[connection signal="area_entered" from="steps4/steparea" to="steps4/steparea" method="_on_area_entered"]
 [connection signal="area_entered" from="steps5/steparea" to="steps5/steparea" method="_on_area_entered"]
 [connection signal="area_entered" from="steps6/steparea" to="steps6/steparea" method="_on_area_entered"]
 [connection signal="area_entered" from="steps7/steparea" to="steps7/steparea" method="_on_area_entered"]
@@ -308,8 +262,6 @@ transform = Transform3D(0.4475019, 0.00042588112, 0.89428294, -0.0001404567, 0.9
 [connection signal="area_entered" from="steps14/steparea" to="steps14/steparea" method="_on_area_entered"]
 [connection signal="area_entered" from="steps15/steparea" to="steps15/steparea" method="_on_area_entered"]
 [connection signal="area_entered" from="tree" to="tree" method="_on_area_entered"]
-[connection signal="area_entered" from="tree2" to="tree2" method="_on_area_entered"]
-[connection signal="area_entered" from="tree3" to="tree3" method="_on_area_entered"]
 [connection signal="area_entered" from="tree4" to="tree4" method="_on_area_entered"]
 [connection signal="area_entered" from="tree5" to="tree5" method="_on_area_entered"]
 [connection signal="area_entered" from="tree6" to="tree6" method="_on_area_entered"]

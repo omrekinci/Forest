@@ -113,11 +113,6 @@ size = Vector3(8.825033, 39.125282, 8188.2676)
 [node name="game" type="Node3D" unique_id=1103386871]
 script = ExtResource("1_hve3p")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1110436282]
-transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 6.786924e-08, 0.7763336, 0.63032234, 5.5104525e-08, 0.63032234, -0.7763336, 0, 0, 0)
-light_energy = 14.033
-shadow_enabled = true
-
 [node name="path" type="MeshInstance3D" parent="." unique_id=634071768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 4.372086, 0, -68.13689, 1612.1605)
 mesh = SubResource("BoxMesh_7taos")
@@ -186,8 +181,7 @@ font_size = 64
 
 [node name="Label3D2" type="Label3D" parent="." unique_id=903524255]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.6094143, 1474.5836)
-text = "YOU WON
-(I'll add an ending next week ):)"
+text = "<- :D"
 font_size = 64
 
 [node name="Monster" parent="." unique_id=1321825330 node_paths=PackedStringArray("player") instance=ExtResource("12_lc2xo")]
@@ -270,4 +264,4 @@ min_pitch = 0.4
 max_pitch = 0.7
 
 [node name="Gasstation" parent="." unique_id=1010818818 instance=ExtResource("25_vaj68")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4705162, 0.2259891, 7.212484)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.899692, -0.3783028, 1467.8278)
